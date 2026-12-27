@@ -27,7 +27,7 @@ window.Escalada.TAVERNS = {
           },
           {
             speaker: "Seu Bento",
-            text: "Quando {GF} te conta algo que a machucou, ela não quer um advogado se defendendo. Ela quer sentir que você está do lado dela."
+            text: "Quando {GF} te conta algo que a machucou, ela não quer um advogado se defendendo. Ela quer sentir que você enxerga o valor dela e que ela não está lutando por esse relacionamento sozinha."
           },
           {
             speaker: "Seu Bento",
@@ -121,7 +121,7 @@ window.Escalada.TAVERNS = {
           },
           {
             speaker: "Seu Bento",
-            text: "Não há nada mais solitário numa montanha do que estar acompanhada e sentir que precisa implorar pelo mínimo — um elogio, uma surpresa, um carinho."
+            text: "Não há nada mais doloroso numa montanha do que dar o melhor de si por alguém e sentir que essa pessoa não te dá o devido valor — que você precisa implorar pelo mínimo: um elogio, uma surpresa, um carinho."
           },
           {
             speaker: "Seu Bento",

@@ -379,7 +379,7 @@ window.Escalada.LEVELS = {
       {
         speaker: "{GF}",
         mood: "sad",
-        text: "{BF}… eu sei que você gosta de mim. Mas às vezes eu sinto que se eu não puxar assunto, não planejar algo, não pedir carinho… nada acontece."
+        text: "{BF}… eu me esforço tanto por nós dois, me importo com cada detalhe seu, e muitas vezes sinto que você simplesmente não me dá o devido valor. Como se meu amor já estivesse garantido e você não precisasse mais fazer questão de mim."
       }
     ],
     scenes: [
@@ -420,7 +420,7 @@ window.Escalada.LEVELS = {
             response: [
               { speaker: "{BF}", text: "Antes que você precise pedir mais uma vez… eu colhi isto pensando só em você, {GF}. Margaridas pela sua leveza e lírios porque eu sei o quanto você ama o perfume deles." },
               { speaker: "Narrador", text: "Pétalas brancas e douradas dançam no ar gelado enquanto {GF} segura o Buquê de Margaridas e Lírios junto ao peito!" },
-              { speaker: "{GF}", text: "{BF}… você lembrou das minhas favoritas?! Margaridas e lírios… Você não imagina o quanto é bom finalmente me sentir notada de verdade, sem precisar implorar nem pedir nada. Meu coração até aqueceu inteiro!" }
+              { speaker: "{GF}", text: "{BF}… você lembrou das minhas favoritas?! Margaridas e lírios… Você não imagina o quanto é bom finalmente me sentir valorizada e notada de verdade, sem precisar implorar nem cobrar o mínimo. Meu coração até aqueceu inteiro!" }
             ]
           },
           {

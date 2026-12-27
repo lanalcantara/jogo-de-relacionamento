@@ -384,13 +384,26 @@ window.Escalada.App = (function () {
     els["tavern-actions"].classList.remove("hidden");
     els["dialogue-next-hint"].classList.add("hidden");
 
-    setDialogueBoxImmediate(
-      "Narrador",
-      "narrator",
-      "Com quem você quer conversar? Toque em um personagem acima ou escolha abaixo para ouvir conselhos e ganhar Itens de Carinho."
-    );
-
     const s = State.get();
+    const allTalked = activeTavern.npcs.every((npc) => s.talkedNpcs.includes(npc.id));
+
+    if (allTalked) {
+      setDialogueBoxImmediate(
+        "Narrador",
+        "narrator",
+        `Você já ouviu todos os viajantes daqui, ${s.boyfriendName}. Guarde o que eles disseram: quem ama não deixa ${s.girlfriendName} se sentir desvalorizada ou como algo garantido. Toque no botão dourado abaixo para seguir a escalada!`
+      );
+      els["btn-leave-tavern"].textContent = "🏔️ Seguir para o Próximo Nível ▶";
+      els["btn-leave-tavern"].classList.add("pulse-next");
+    } else {
+      setDialogueBoxImmediate(
+        "Narrador",
+        "narrator",
+        `Com quem ${s.boyfriendName} quer conversar? Toque em um personagem com (!) acima ou escolha abaixo para ouvir conselhos e ganhar Itens de Carinho.`
+      );
+      els["btn-leave-tavern"].textContent = `🏔️ ${activeTavern.leaveText}`;
+      els["btn-leave-tavern"].classList.remove("pulse-next");
+    }
     els["tavern-npc-buttons"].innerHTML = "";
     activeTavern.npcs.forEach((npc) => {
       const talked = s.talkedNpcs.includes(npc.id);
@@ -770,7 +783,7 @@ window.Escalada.App = (function () {
     els["ending-rank"].textContent = rank;
     els["ending-message"].textContent = msg;
     els["ending-dedication"].textContent =
-      `“${s.boyfriendName}, essa montanha só foi vencida porque você teve a coragem de deixar o passado para trás, prestar atenção em quem a ${s.girlfriendName} realmente é e escolher dar a ela o amor inteiro, leve e recíproco que ela merece.${bouquetNote} Que vocês continuem escalando a vida juntos — fazendo tudo, ou simplesmente fazendo nada, lado a lado.”`;
+      `“${s.boyfriendName}, essa montanha só foi vencida porque você finalmente abriu os olhos para o valor imenso que a ${s.girlfriendName} tem. Amar de verdade não é tratar quem está do seu lado como algo garantido — é deixar o passado para trás, prestar atenção em quem ela é, valorizar cada esforço dela e entregar o carinho inteiro que ela merece sem que ela precise implorar.${bouquetNote} Nunca mais deixe a ${s.girlfriendName} duvidar do quanto ela é valiosa pra você.”`;
 
     els["ending-stats"].innerHTML = `
       <div class="stat-chip"><span>Nível de ${escapeHtml(s.boyfriendName)}</span><strong>NV ${lvl.level} · ${lvl.title}</strong></div>
