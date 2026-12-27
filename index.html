@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#141c2f" />
+  <title>A Escalada — Keven &amp; Lana (RPG 2D)</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <!-- ==================== TELA INICIAL ==================== -->
+    <section id="title-screen" class="title-screen">
+      <div class="title-card">
+        <div class="title-emblem" aria-hidden="true">🏔️❤️</div>
+        <h1 class="title-heading">A ESCALADA</h1>
+        <p class="title-sub">Keven &amp; Lana · O Topo da Montanha</p>
+        <p class="title-desc">
+          Um RPG romântico retrô sobre quebrar barreiras internas, superar sombras do passado e aprender a amar com presença, atenção e reciprocidade.
+        </p>
+
+        <div class="name-inputs">
+          <div class="name-field">
+            <label for="input-bf">Protagonista</label>
+            <input id="input-bf" type="text" maxlength="18" placeholder="Keven" value="Keven" />
+          </div>
+          <div class="name-field">
+            <label for="input-gf">Namorada</label>
+            <input id="input-gf" type="text" maxlength="18" placeholder="Lana" value="Lana" />
+          </div>
+        </div>
+
+        <div class="title-buttons">
+          <button id="btn-continue" type="button" class="pixel-btn primary hidden">
+            ▶ Continuar Escalada
+            <span id="save-summary" class="save-summary"></span>
+          </button>
+          <button id="btn-new-game" type="button" class="pixel-btn secondary">
+            🏔️ Nova Escalada
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TELA DO JOGO ==================== -->
+    <section id="game-screen" class="game-screen hidden">
+      <!-- HUD Superior -->
+      <header class="hud">
+        <div class="hud-top-row">
+          <div class="hud-level">
+            <span id="hud-level-badge" class="level-badge">Keven · NV 1</span>
+            <div class="level-meta">
+              <span id="hud-level-title" class="level-title">Viajante Fechado</span>
+              <div class="xp-track" title="XP Emocional">
+                <div id="hud-xp-fill" class="xp-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud-actions">
+            <button id="btn-inventory" type="button" class="hud-icon-btn" title="Itens de Carinho">
+              🎒 <span id="badge-items" class="hud-badge">0</span>
+            </button>
+            <button id="btn-clues" type="button" class="hud-icon-btn" title="Caderno de Pistas">
+              📖 <span id="badge-clues" class="hud-badge">0</span>
+            </button>
+            <button id="btn-mute" type="button" class="hud-icon-btn" title="Alternar Som">🔊</button>
+            <button id="btn-menu" type="button" class="hud-icon-btn" title="Menu">⚙️</button>
+          </div>
+        </div>
+
+        <div class="hud-bars">
+          <div class="meter">
+            <div class="meter-head">
+              <span id="hud-love-label">❤️ Keven &amp; Lana</span>
+              <span id="hud-love-val">30%</span>
+            </div>
+            <div class="meter-track">
+              <div id="hud-love-fill" class="meter-fill love" style="width: 30%;"></div>
+            </div>
+          </div>
+
+          <div id="hud-risk-box" class="meter">
+            <div class="meter-head">
+              <span>❄️ Risco Avalanche</span>
+              <span id="hud-risk-val">20%</span>
+            </div>
+            <div class="meter-track">
+              <div id="hud-risk-fill" class="meter-fill risk" style="width: 20%;"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Viewport Pixel-Art em Canvas -->
+      <div class="viewport-wrap">
+        <canvas id="game-canvas" width="384" height="264"></canvas>
+
+        <div id="scene-banner" class="scene-banner">
+          <div class="scene-banner-box">
+            <span id="scene-banner-title" class="scene-banner-title">MAPA DA MONTANHA</span>
+            <span id="scene-banner-sub" class="scene-banner-sub">Toque em um ponto para subir</span>
+          </div>
+          <button id="btn-back-map" type="button" class="back-map-btn hidden">🗺️ Mapa</button>
+        </div>
+
+        <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- Área Inferior Interativa -->
+      <section class="bottom-stage">
+        <!-- 1. Controles do Mapa -->
+        <div id="map-panel" class="map-panel">
+          <div id="map-node-list" class="map-node-list" aria-label="Etapas da Montanha"></div>
+          <div class="map-detail-card">
+            <h2 id="map-selected-title">🏔️ Nível 1: A Base</h2>
+            <p id="map-selected-sub">O Desencontro do Dia a Dia</p>
+            <span id="map-selected-status" class="map-status-line">Próximo desafio da escalada</span>
+            <button id="btn-enter-node" type="button" class="pixel-btn primary full">Iniciar Escalada</button>
+          </div>
+        </div>
+
+        <!-- 2. Caixa de Diálogo + Escolhas / Taberna -->
+        <div id="dialogue-panel" class="dialogue-panel hidden">
+          <div id="dialogue-box" class="dialogue-box" role="button" tabindex="0" aria-label="Avançar diálogo">
+            <div class="portrait-frame">
+              <canvas id="portrait-canvas" width="48" height="48"></canvas>
+            </div>
+            <div class="dialogue-content">
+              <span id="speaker-name" class="speaker-name">Narrador</span>
+              <p id="dialogue-text" class="dialogue-text"></p>
+            </div>
+            <span id="dialogue-next-hint" class="dialogue-next-hint hidden">Toque ▼</span>
+          </div>
+
+          <div id="item-bar" class="item-bar hidden"></div>
+          <div id="choices-container" class="choices-container hidden"></div>
+
+          <div id="tavern-actions" class="tavern-actions hidden">
+            <div id="tavern-npc-buttons" class="tavern-npc-buttons"></div>
+            <button id="btn-leave-tavern" type="button" class="pixel-btn primary full">🏔️ Sair para a Trilha</button>
+          </div>
+        </div>
+
+        <!-- 3. Evento de Avalanche -->
+        <div id="avalanche-panel" class="avalanche-panel hidden">
+          <h2>❄️ AVALANCHE!</h2>
+          <p id="avalanche-text"></p>
+          <button id="btn-retry-level" type="button" class="pixel-btn primary full">
+            Respirar fundo e tentar este trecho de novo
+          </button>
+        </div>
+
+        <!-- 4. Tela Final no Cume -->
+        <div id="ending-panel" class="ending-panel hidden">
+          <div id="ending-bouquet-badge" class="ending-bouquet-badge"></div>
+          <h2 id="ending-rank">🌅 Amanhecer Dourado</h2>
+          <p id="ending-message"></p>
+          <p id="ending-dedication" class="ending-dedication"></p>
+          <div id="ending-stats" class="ending-stats"></div>
+          <div class="ending-actions">
+            <button id="btn-ending-map" type="button" class="pixel-btn secondary full">🗺️ Rever Mapa da Montanha</button>
+            <button id="btn-ending-replay" type="button" class="pixel-btn primary full">🏔️ Jogar Novamente</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Chuva suave de pétalas de margaridas e lírios (Cenas Especiais & Cume) -->
+    <div id="petal-overlay" class="petal-overlay hidden" aria-hidden="true"></div>
+
+    <!-- ==================== MODAL (INVENTÁRIO / PISTAS / MENU) ==================== -->
+    <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h3 id="modal-title">Inventário</h3>
+          <button id="btn-close-modal" type="button" class="modal-close" aria-label="Fechar">✕</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Dados Modulares (edite facilmente textos, nomes, falas e itens aqui!) -->
+  <script src="data/config.js"></script>
+  <script src="data/items.js"></script>
+  <script src="data/taverns.js"></script>
+  <script src="data/levels.js"></script>
+
+  <!-- Motor do Jogo -->
+  <script src="js/audio.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
