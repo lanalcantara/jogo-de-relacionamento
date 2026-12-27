@@ -452,8 +452,82 @@ window.Escalada.LEVELS = {
         ]
       },
       {
-        id: "l3_s2",
-        title: "Barreira 2: Interesse Real em Quem Ela É",
+        id: "l3_s2_tech",
+        title: "Barreira 2: Transparência e Prioridade",
+        gfMood: "hurt",
+        prompt: {
+          speaker: "{GF}",
+          text: "{BF}… precisa sair do meu peito uma coisa que me machuca faz tempo. Você tem várias amigas da área de tech — a mesma área que eu — mas eu nem sei quem a maioria delas é. E o que mais dói é ver você super simpático, solícito e atencioso com todas elas, enquanto eu fico de fora da sua rotina sem me sentir sua prioridade."
+        },
+        itemResponses: {
+          escuta_ativa: {
+            xp: 34,
+            love: 24,
+            risk: -24,
+            gfMood: "love",
+            bfMood: "happy",
+            response: [
+              { speaker: "{BF}", text: "Obrigado por ser sincera comigo, {GF}. Eu não vou me defender nem te chamar de exagerada. Você tem todo direito de querer transparência — vou te incluir na minha rotina, te apresentar quem convive comigo e garantir que a minha melhor atenção seja sempre sua." },
+              { speaker: "{GF}", text: "Não é sobre proibir você de ter amizades, {BF}… é sobre me sentir segura, incluída e tratada como prioridade. Te ouvir assumir isso sem brigar comigo muda tudo." }
+            ]
+          },
+          olhar_atento: {
+            xp: 34,
+            love: 24,
+            risk: -24,
+            gfMood: "love",
+            bfMood: "happy",
+            response: [
+              { speaker: "{BF}", text: "Caiu a ficha agora, {GF}. Não faz nenhum sentido eu distribuir simpatia e atenção pra todo mundo na área de tech e deixar justamente você — que caminha comigo e é incrível — se sentindo de fora. A partir de hoje, transparência total e você em primeiro lugar." },
+              { speaker: "{GF}", text: "Era só essa segurança e esse respeito que eu precisava sentir de você, {BF}…" }
+            ]
+          }
+        },
+        choices: [
+          {
+            label: "Ficar na defensiva: “Você está com ciúme à toa!”",
+            sublabel: "“São só colegas de tech, eu sou simpático com todo mundo. Não posso nem conversar?”",
+            xp: 4,
+            love: -16,
+            risk: 40,
+            gfMood: "hurt",
+            bfMood: "worried",
+            response: [
+              { speaker: "{BF}", text: "Que exagero, {GF}! São só amigas da área de tech, eu sou educado com todo mundo. Tá vendo coisa onde não tem!" },
+              { speaker: "{GF}", text: "Viu como você me invalida? Não é sobre proibir amizade — é sobre você esconder sua rotina e dar pros outros a leveza e a atenção que eu tenho que implorar pra receber." }
+            ]
+          },
+          {
+            label: "Dar transparência, incluir a Lana e fazê-la prioridade",
+            sublabel: "“Me desculpa te deixar no escuro, {GF}. Vou te incluir na minha rotina e cuidar pra você se sentir segura e prioridade.”",
+            xp: 32,
+            love: 22,
+            risk: -22,
+            gfMood: "happy",
+            bfMood: "happy",
+            response: [
+              { speaker: "{BF}", text: "Me desculpa por te fazer sentir de fora, {GF}. Você não merece ficar adivinhando quem são as pessoas da minha rotina — muito menos sentir que eu dou minha melhor energia pros outros e deixo sobras pra você. Vou ser transparente, te apresentar as pessoas e te colocar como prioridade de verdade." },
+              { speaker: "{GF}", text: "Obrigada por finalmente entender sem me julgar, {BF}. Quando existe transparência e cuidado, a insegurança desaparece e o amor respira." }
+            ]
+          },
+          {
+            label: "Desconversar: “Relaxa, um dia você conhece”",
+            sublabel: "“Não precisa esquentar a cabeça com isso agora, deixa pra lá.”",
+            xp: 6,
+            love: -8,
+            risk: 24,
+            gfMood: "sad",
+            bfMood: "neutral",
+            response: [
+              { speaker: "{BF}", text: "Relaxa, {GF}, não esquenta a cabeça com isso não. Um dia quando der eu te apresento o pessoal." },
+              { speaker: "{GF}", text: "'Um dia' não traz segurança, {BF}… Quem valoriza a namorada não deixa ela se sentindo escondida." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "l3_s3",
+        title: "Barreira 3: Interesse Real em Quem Ela É",
         gfMood: "worried",
         prompt: {
           speaker: "Narrador",

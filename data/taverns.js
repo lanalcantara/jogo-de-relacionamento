@@ -121,7 +121,7 @@ window.Escalada.TAVERNS = {
           },
           {
             speaker: "Seu Bento",
-            text: "Não há nada mais doloroso numa montanha do que dar o melhor de si por alguém e sentir que essa pessoa não te dá o devido valor — que você precisa implorar pelo mínimo: um elogio, uma surpresa, um carinho."
+            text: "Não há nada mais doloroso numa montanha do que dar o melhor de si por alguém e sentir que essa pessoa não te dá o devido valor — que ela distribui simpatia pra todo mundo lá fora, mas deixa quem a ama no escuro e implorando pelo mínimo."
           },
           {
             speaker: "Seu Bento",
