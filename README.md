@@ -1,6 +1,8 @@
 # 🏔️ A Escalada — Keven & Lana (O Topo da Montanha)
 
-Um jogo de **RPG 2D retrô pixel-art** focado em **Mobile-First**, feito em **HTML, CSS e JavaScript puro** (zero dependências, pronto para abrir no navegador ou publicar na Vercel / GitHub Pages).
+👉 **[🎮 Jogar Agora no Navegador / Celular](https://lanalcantara.github.io/jogo-de-relacionamento/)**
+
+Um jogo de **RPG 2D retrô pixel-art** focado em **Mobile-First**, feito em **HTML, CSS e JavaScript puro** (zero dependências, pronto para abrir no navegador ou no celular).
 
 ## ✨ O que já está jogável
 - **Protagonistas personalizados:** **Keven** (jogável) e **Lana** em todo o jogo (HUD, narrador, diálogos e final).
